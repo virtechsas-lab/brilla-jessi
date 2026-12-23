@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17171A">
+  <!-- Seguridad: la página solo usa sus propios archivos y no envía tus datos; solo trae de YouTube las portadas y videos. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Brilla</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono-192.png">
+  <link rel="apple-touch-icon" href="iconos/icono-192.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <div class="marca">
+      <svg class="logo" aria-hidden="true" viewBox="0 0 512 512"><defs><linearGradient id="ciruela" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E5F8B"/><stop offset="0.55" stop-color="#6A3F68"/><stop offset="1" stop-color="#4F2D4E"/></linearGradient><radialGradient id="reflejo" cx="0.3" cy="0.2" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="118" fill="url(#ciruela)"/><rect width="512" height="512" rx="118" fill="url(#reflejo)"/><path d="M150 330C214 292 290 206 296 134C299 94 262 82 240 120C214 166 190 280 190 350C190 398 226 418 268 404C322 386 354 332 336 296C318 262 262 270 232 316" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M372 88C381.92 133.136 388.864 140.08 434 150C388.864 159.92 381.92 166.864 372 212C362.08 166.864 355.136 159.92 310 150C355.136 140.08 362.08 133.136 372 88Z" fill="#fff"/><path d="M412 214C415.84 231.472 418.528 234.16 436 238C418.528 241.84 415.84 244.528 412 262C408.16 244.528 405.472 241.84 388 238C405.472 234.16 408.16 231.472 412 214Z" fill="#fff"/></svg>
+      <div>
+        <h1 id="nombre-app">Brilla</h1>
+        <p id="fecha-hoy"></p>
+      </div>
+    </div>
+    <div class="acciones">
+      <button type="button" id="abrir-chat" hidden aria-label="Preguntar"><span aria-hidden="true"></span><span class="txt"> Pregunta</span></button>
+      <button type="button" id="perfil-rapido" class="avatar" aria-label="Mi perfil"></button>
+      <button type="button" id="modo" aria-label="Cambiar modo"></button>
+    </div>
+  </header>
+  <p id="aviso" role="status" aria-live="polite" hidden></p>
+  <main id="vista"></main>
+  <nav id="pestanas" aria-label="Secciones"></nav>
+  <noscript>Esta app necesita JavaScript activado.</noscript>
+  <script src="logica.js"></script>
+  <script src="rutinas.js"></script>
+  <script src="ejercicios-extra.js"></script>
+  <script src="videos.js"></script>
+  <script src="salud.js"></script>
+  <script src="menu.js"></script>
+  <script src="nutricion.js"></script>
+  <script src="calentamiento.js"></script>
+  <script src="estiramientos.js"></script>
+  <script src="metas.js"></script>
+  <script src="sesion.js"></script>
+  <script src="musculos.js"></script>
+  <script src="decidir.js"></script>
+  <script src="ui.js"></script>
+  <script src="video.js"></script>
+  <script src="dibujos.js"></script>
+  <script src="chat.js"></script>
+  <script src="entreno.js"></script>
+  <script src="app.js"></script>
+  <script src="vista-hoy.js"></script>
+  <script src="vista-rutina.js"></script>
+  <script src="vista-historial.js"></script>
+  <script src="vista-comida.js"></script>
+  <script src="vista-metas.js"></script>
+  <script src="vista-asistencia.js"></script>
+  <script src="vista-progreso.js"></script>
+  <script src="vista-perfil.js"></script>
+  <script src="vista-asistente.js"></script>
+  <script src="vista-chat.js"></script>
+  <script src="iniciar.js"></script>
+</body>
+</html>

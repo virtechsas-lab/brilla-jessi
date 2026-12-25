@@ -12,6 +12,7 @@
   var Extras = enNode ? require('./ejercicios-extra.js') : raiz.Extras;
   var S = enNode ? require('./sesion.js') : raiz.Sesion;
   var M = enNode ? require('./musculos.js') : raiz.Musculos;
+  var V = enNode ? require('./videos.js') : raiz.Videos;
 
   var ZONA_DE = M.ZONA_DE;
   // Zonas que también trabajan de forma secundaria.
@@ -31,7 +32,8 @@
   function sumar(fecha, dias) { return Metas.sumarDias(fecha, dias); }
   function entre(a, b) { return L.numeroDeDia(b) - L.numeroDeDia(a); }
   function diaDe(fecha) { var p = fecha.split('-').map(Number); return L.diaDeSemana(new Date(p[0], p[1] - 1, p[2])); }
-  function patron(x) { var e = x.catalogoId ? R.porId(x.catalogoId) : null; return e ? e.patron : null; }
+  // Sin código (rutina de ejemplo o escrita a mano) se reconoce por el nombre.
+  function patron(x) { var e = R.porId(x.catalogoId || V.idDe(x.nombre)); return e ? e.patron : null; }
 
   // Las sesiones son los días de la rutina que tienen ejercicios.
   function sesiones(estado) {

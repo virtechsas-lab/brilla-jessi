@@ -11,7 +11,7 @@
     return m ? m[1] : null;
   }
 
-    function portada(codigo, clase, chica) {
+  function portada(codigo, clase, chica) {
     var base = 'https://i.ytimg.com/vi/' + codigo + '/';
     // Grande: 1280 px, luego 640 px, luego 480 px. Miniatura: 320 px (16:9, sin franjas negras).
     var cadena = chica ? ['mqdefault'] : ['maxresdefault', 'sddefault', 'hqdefault'];
@@ -37,7 +37,7 @@
     var codigo = codigoDe(video.url);
     if (!codigo) {
       return el('a', { class: 'video sin-video', href: video.url, target: '_blank', rel: 'noopener noreferrer' },
-        U.icono('play'), el('span', {}, 'Buscar video'));
+        U.icono('play'), el('span', {}, 'Aún no tengo este video. Buscar en YouTube (sale de Brilla)'));
     }
     var dentro = location.protocol.indexOf('http') === 0;
     var caja = el('div', { class: 'video', 'data-codigo': codigo });

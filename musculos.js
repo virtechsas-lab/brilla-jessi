@@ -7,6 +7,7 @@
   var enNode = typeof require === 'function' && typeof module !== 'undefined';
   var L = enNode ? require('./logica.js') : raiz.Logica;
   var R = enNode ? require('./rutinas.js') : raiz.Rutinas;
+  var V = enNode ? require('./videos.js') : raiz.Videos;
   if (enNode) require('./ejercicios-extra.js'); // agrega sus ejercicios al catálogo
 
   var ZONA_DE = {
@@ -29,7 +30,7 @@
       return !!encontrado;
     });
     var e = encontrado ? R.porId(encontrado.catalogoId)
-      : R.CATALOGO.find(function (x) { return L.claveEjercicio(x.nombre) === clave; });
+      : R.CATALOGO.find(function (x) { return L.claveEjercicio(x.nombre) === clave; }) || R.porId(V.idDe(registro.ejercicio));
     return e ? ZONA_DE[e.patron] || null : null;
   }
 

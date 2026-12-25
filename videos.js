@@ -30,14 +30,36 @@
   };
   var EN_INGLES = ['EH3', 'HP1', 'ZL2', 'CA2', 'HK1', 'W16', 'W17', 'E06', 'E11', 'E13'];
 
+  // Un ejercicio escrito a mano o de la rutina de ejemplo no trae código: se reconoce por su nombre.
+  var POR_NOMBRE = {
+    'sentadilla': 'SQ2', 'sentadillas': 'SQ2', 'prensa': 'SQ3', 'prensa de pierna': 'SQ3', 'peso muerto': 'CD3', 'peso muerto rumano': 'CD3',
+    'press de pecho': 'EH1', 'press banca': 'EH4', 'press de banca': 'EH4', 'jalon al pecho': 'TV1', 'remo': 'TH5', 'remo sentado': 'TH5', 'hip thrust': 'GL4',
+    'zancadas': 'UP1', 'zancada': 'UP1', 'press de hombro': 'EV1', 'press militar': 'EV1', 'curl de biceps': 'BI1', 'biceps': 'BI1', 'triceps': 'TR3',
+    'extension de triceps': 'TR3', 'extension de pierna': 'KE1', 'extension de piernas': 'KE1', 'curl femoral': 'FR1', 'femoral': 'FR1', 'plancha': 'ZA3', 'planchas': 'ZA3',
+    'elevaciones laterales': 'HL1', 'elevacion lateral': 'HL1', 'puente de gluteo': 'CD1', 'patada de gluteo': 'GL6', 'patada trasera': 'GL6', 'flexiones': 'EH2',
+    'abductor': 'AB1', 'abductores': 'AB1', 'aductor': 'AD1', 'aductores': 'AD1', 'pantorrilla': 'PA3', 'pantorrillas': 'PA3', 'crunch': 'ZA5', 'hack squat': 'HK1', 'pec deck': 'EH7',
+    'curl biceps': 'BI1', 'curl de bicep': 'BI1', 'curl bicep': 'BI1', 'jalon': 'TV1', 'remo con mancuerna': 'TH3', 'remo con mancuernas': 'TH3', 'pullover': 'TV4', 'puente': 'CD1',
+    'caminadora': 'CA1', 'bicicleta': 'CA2', 'pull over': 'TV4'
+  };
+  function limpio(nombre) {
+    return String(nombre || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9° ]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function idDe(nombre) {
+    var clave = limpio(nombre);
+    if (POR_NOMBRE.hasOwnProperty(clave)) return POR_NOMBRE[clave];
+    var R = typeof module !== 'undefined' && module.exports ? require('./rutinas.js') : raiz.Rutinas;
+    return Object.keys(CODIGOS).find(function (id) { var e = R && R.porId(id); return !!e && limpio(e.nombre) === clave; }) || null;
+  }
+
   // Si no hay video elegido, abre la búsqueda de YouTube para ese ejercicio.
   function video(catalogoId, nombre) {
-    var codigo = CODIGOS[catalogoId];
+    var id = CODIGOS[catalogoId] ? catalogoId : idDe(nombre);
+    var codigo = CODIGOS[id];
     if (codigo) {
       return {
         url: 'https://www.youtube.com/watch?v=' + codigo,
-        titulo: 'Ver video' + (EN_INGLES.indexOf(catalogoId) !== -1 ? ' (en inglés)' : ''),
-        propio: true
+        titulo: 'Ver video' + (EN_INGLES.indexOf(id) !== -1 ? ' (en inglés)' : ''),
+        id: id, propio: true
       };
     }
     return {
@@ -46,7 +68,7 @@
     };
   }
 
-  var api = { CODIGOS: CODIGOS, video: video };
+  var api = { CODIGOS: CODIGOS, video: video, idDe: idDe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.Videos = api;
 })(this);

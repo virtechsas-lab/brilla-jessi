@@ -131,7 +131,12 @@
 
   // El video se ve dentro de la app. Si ella pegó el suyo, va primero.
   App.reproductor = function (catalogoId, nombre) {
-    return raiz.Reproductor.crear(App.video(catalogoId, nombre), nombre);
+    var v = App.video(catalogoId, nombre);
+    // Si se encontró por el nombre, se dice cuál variante muestra.
+    var muestra = !catalogoId && v.id ? R.porId(v.id) : null;
+    var caja = raiz.Reproductor.crear(v, nombre);
+    return muestra && L.claveEjercicio(muestra.nombre) !== L.claveEjercicio(nombre)
+      ? el('div', {}, caja, el('p', { class: 'nota' }, 'El video muestra: ' + muestra.nombre + '.')) : caja;
   };
   App.miniatura = function (catalogoId, nombre) {
     var codigo = raiz.Reproductor.codigoDe(App.video(catalogoId, nombre).url);

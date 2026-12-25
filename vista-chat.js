@@ -67,7 +67,8 @@
   function conInteligencia() { return /^(127\.0\.0\.1|localhost)$/.test(location.hostname); }
   App.chatDisponible = function () { return location.protocol.indexOf('http') === 0; };
   var SIN_IA = 'Esa todavía no la sé responder aquí. Puedo ayudarte con tu rutina, tus ejercicios, tu comida, el mercado, tus pesos y tu mes.\n' +
-    'Si es algo de tu salud, consulta a un profesional. Si es una emergencia, llama al 123.';
+    'Si algo no está bien, no esperes: 123 para una emergencia y línea 106 si necesitas hablar con alguien.';
+  function ayudaSi(texto) { return C.hablaDeAyuda(texto) ? C.botonesDeAyuda() : []; }
 
   function repintar() {
     if (conversacion) guardar();
@@ -149,7 +150,8 @@
     enfocar = !!escrita;
     borrador = '';
     if (!conIA) {
-      var propia = C.detectar(pregunta, App.estado, App.perfil);
+      var ultima = conversacion[conversacion.length - 1];
+      var propia = (ultima && ultima.rol === 'assistant' && ultima.t > Date.now() - RECIENTE && C.seguirHilo(pregunta, ultima.acciones)) || C.detectar(pregunta, App.estado, App.perfil);
       if (propia) {
         conversacion.push({ rol: 'user', texto: pregunta, t: Date.now() });
         conversacion.push({ rol: 'assistant', texto: propia.texto, t: Date.now(), pie: 'Gratis · de tus datos', urgente: propia.urgente,
@@ -160,8 +162,15 @@
       }
     }
     if (!conInteligencia()) {
+      var idea = C.sinInteligencia(pregunta, App.estado, App.perfil);
+      if (idea) {
+        conversacion.push({ rol: 'user', texto: pregunta, t: Date.now() });
+        conversacion.push({ rol: 'assistant', texto: idea.texto, t: Date.now(), pie: 'Gratis · de tus datos', privada: idea.privada, acciones: idea.acciones, sugerencias: idea.sugerencias });
+        repintar();
+        return;
+      }
       conversacion.push({ rol: 'user', texto: pregunta, t: Date.now() });
-      conversacion.push({ rol: 'assistant', texto: SIN_IA, t: Date.now(), sugerencias: SUGERIDAS });
+      conversacion.push({ rol: 'assistant', texto: SIN_IA, t: Date.now(), acciones: C.botonesDeAyuda(), sugerencias: SUGERIDAS });
       repintar();
       return;
     }
@@ -181,7 +190,7 @@
     var clave = huella(normal(pregunta) + '|' + hilo + '|' + contexto);
     if (memoria()[clave]) {
       conversacion.push({ rol: 'user', texto: pregunta, t: Date.now() });
-      conversacion.push({ rol: 'assistant', texto: memoria()[clave], t: Date.now(), pie: 'Gratis · ya lo habías preguntado' });
+      conversacion.push({ rol: 'assistant', texto: memoria()[clave], t: Date.now(), acciones: ayudaSi(memoria()[clave]), pie: 'Gratis · ya lo habías preguntado' });
       repintar();
       return;
     }
@@ -202,12 +211,12 @@
       if (r.respuesta) {
         // Una respuesta cortada o negada no se guarda: la próxima vez se intenta de nuevo.
         if (!r.incompleta) recordar(clave, r.respuesta);
-        conversacion.push({ rol: 'assistant', texto: r.respuesta, t: Date.now(), sugerencias: ['¿Qué me toca hoy?', '¿Qué como hoy?'],
+        conversacion.push({ rol: 'assistant', texto: r.respuesta, t: Date.now(), acciones: ayudaSi(r.respuesta), sugerencias: ['¿Qué me toca hoy?', '¿Qué como hoy?'],
           pie: r.modelo + ' · ' + precio(r.costo) + (r.de_memoria ? ' · con caché' : '') });
       } else {
         // La pregunta sin respuesta no se reenvía como historial.
         conversacion[conversacion.length - 1].error = true;
-        conversacion.push({ rol: 'assistant', texto: r.error || 'No hubo respuesta.', error: true });
+        conversacion.push({ rol: 'assistant', texto: r.error || 'No hubo respuesta.', error: true, acciones: C.botonesDeAyuda() });
         borrador = pregunta;
       }
       repintar();
